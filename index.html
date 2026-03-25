@@ -814,10 +814,11 @@
 
         const cache = loadCache();
         const cacheFresh = cache && (Date.now() - cache.savedAt) < CACHE_TTL_MS;
+        const cachedRepos = cache?.repos || [];
 
         if (cacheFresh) {
           usingCache = true;
-          allPages = dedupeByName([...MANUAL_PAGES, ...cache.repos])
+          allPages = dedupeByName([...MANUAL_PAGES, ...cachedRepos])
             .filter(repo => !featuredNames.has(repo.name))
             .sort((a, b) => a.name.localeCompare(b.name));
           loadingEl.style.display = 'none';
@@ -844,7 +845,15 @@
         } catch (err) {
           loadingEl.style.display = 'none';
 
-          if (!allPages.length) {
+          if (!allPages.length && cachedRepos.length) {
+            usingFallback = true;
+            usingCache = true;
+            allPages = dedupeByName([...MANUAL_PAGES, ...cachedRepos])
+              .filter(repo => !featuredNames.has(repo.name))
+              .sort((a, b) => a.name.localeCompare(b.name));
+            applyFilter();
+            setFooterTimestamp({ cacheSavedAt: new Date(cache.savedAt).toISOString() });
+          } else if (!allPages.length) {
             usingFallback = true;
             usingCache = false;
             allPages = dedupeByName(MANUAL_PAGES)
@@ -854,7 +863,7 @@
           }
 
           setMetaLabel();
-          setFooterTimestamp();
+          setFooterTimestamp({ cacheSavedAt: cache?.savedAt ? new Date(cache.savedAt).toISOString() : null });
           errorEl.style.display = 'block';
           errorEl.textContent = `⚠ ${err.message}`;
           showFallbackNote('Showing whatever was already cached locally or manually configured in the page. Good enough for a landing page; nobody needs a dramatic outage banner.');
