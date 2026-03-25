@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
     :root {
       --ink:     #0f0f0e;
       --paper:   #f5f2ed;
@@ -19,9 +19,9 @@
       --card-bg: #faf8f4;
       --white:   #ffffff;
     }
-
+ 
     html { font-size: 16px; scroll-behavior: smooth; }
-
+ 
     body {
       background: var(--paper);
       color: var(--ink);
@@ -29,13 +29,13 @@
       font-weight: 300;
       min-height: 100vh;
     }
-
+ 
     @keyframes slideIn  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     @keyframes fadeUp   { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes fadeIn   { from { opacity: 0; } to { opacity: 1; } }
     @keyframes spin     { to { transform: rotate(360deg); } }
     @keyframes cardIn   { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
+ 
     /* ── HEADER ── */
     header {
       position: relative;
@@ -43,7 +43,7 @@
       border-bottom: 1px solid var(--line);
       overflow: hidden;
     }
-
+ 
     .header-rule {
       display: block;
       width: 3rem;
@@ -53,7 +53,7 @@
       transform-origin: left;
       animation: slideIn 0.5s cubic-bezier(0.16,1,0.3,1) both;
     }
-
+ 
     .header-eyebrow {
       font-size: 0.68rem;
       letter-spacing: 0.2em;
@@ -61,7 +61,7 @@
       color: var(--muted);
       animation: fadeUp 0.5s 0.1s cubic-bezier(0.16,1,0.3,1) both;
     }
-
+ 
     h1 {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 300;
@@ -71,9 +71,9 @@
       margin: 0.5rem 0 0.7rem;
       animation: fadeUp 0.5s 0.15s cubic-bezier(0.16,1,0.3,1) both;
     }
-
+ 
     h1 em { font-style: italic; color: var(--accent); }
-
+ 
     .header-sub {
       font-size: 0.72rem;
       color: var(--muted);
@@ -81,10 +81,10 @@
       max-width: 52ch;
       animation: fadeUp 0.5s 0.2s cubic-bezier(0.16,1,0.3,1) both;
     }
-
+ 
     .header-sub a { color: var(--accent); text-decoration: none; }
     .header-sub a:hover { text-decoration: underline; }
-
+ 
     .header-deco {
       position: absolute;
       right: 4vw;
@@ -100,7 +100,7 @@
       line-height: 1;
       animation: fadeIn 1s 0.4s ease both;
     }
-
+ 
     /* ── TOOLBAR ── */
     .toolbar {
       display: flex;
@@ -112,7 +112,7 @@
       animation: fadeIn 0.4s 0.35s ease both;
       flex-wrap: wrap;
     }
-
+ 
     #count-label {
       font-size: 0.65rem;
       letter-spacing: 0.12em;
@@ -120,7 +120,7 @@
       color: var(--muted);
       margin-right: auto;
     }
-
+ 
     #searchInput {
       background: transparent;
       border: 1px solid var(--line);
@@ -134,10 +134,10 @@
     }
     #searchInput::placeholder { color: var(--muted); }
     #searchInput:focus { border-color: var(--accent); }
-
+ 
     /* ── MAIN ── */
     main { padding: 2.5rem 6vw 6rem; }
-
+ 
     /* ── LOADING ── */
     #loading {
       display: flex;
@@ -147,7 +147,7 @@
       color: var(--muted);
       padding: 5rem 0;
     }
-
+ 
     .spinner {
       width: 18px;
       height: 18px;
@@ -157,7 +157,7 @@
       animation: spin 0.75s linear infinite;
       flex-shrink: 0;
     }
-
+ 
     /* ── ERROR ── */
     #error {
       display: none;
@@ -165,7 +165,7 @@
       font-size: 0.75rem;
       color: var(--accent);
     }
-
+ 
     /* ── GRID ── */
     #grid {
       display: grid;
@@ -174,7 +174,7 @@
       background: var(--line);
       border: 1px solid var(--line);
     }
-
+ 
     /* ── CARD ── */
     .card {
       background: var(--card-bg);
@@ -186,9 +186,9 @@
       transition: background 0.2s;
       animation: cardIn 0.35s cubic-bezier(0.16,1,0.3,1) both;
     }
-
+ 
     .card:hover { background: var(--white); }
-
+ 
     .card::before {
       content: '';
       position: absolute;
@@ -199,14 +199,14 @@
       transition: height 0.22s cubic-bezier(0.16,1,0.3,1);
     }
     .card:hover::before { height: 100%; }
-
+ 
     .card-index {
       font-size: 0.58rem;
       letter-spacing: 0.14em;
       color: var(--line);
       text-transform: uppercase;
     }
-
+ 
     .card-name {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.5rem;
@@ -219,22 +219,22 @@
       word-break: break-word;
     }
     .card-name:hover { color: var(--accent); }
-
+ 
     .card-desc {
       font-size: 0.68rem;
       color: var(--muted);
       line-height: 1.7;
       flex: 1;
     }
-
+ 
     .card-desc.no-desc { opacity: 0.4; }
-
+ 
     .card-lang {
       display: inline-block;
       margin-left: 0.5em;
       opacity: 0.5;
     }
-
+ 
     .card-footer {
       display: flex;
       align-items: center;
@@ -245,7 +245,7 @@
       gap: 0.5rem;
       flex-wrap: wrap;
     }
-
+ 
     .card-pages-link {
       font-size: 0.63rem;
       letter-spacing: 0.08em;
@@ -258,7 +258,7 @@
       transition: gap 0.2s;
     }
     .card-pages-link:hover { gap: 0.6rem; }
-
+ 
     .card-source-link {
       font-size: 0.6rem;
       color: var(--muted);
@@ -267,7 +267,18 @@
       transition: opacity 0.2s, color 0.2s;
     }
     .card-source-link:hover { opacity: 1; color: var(--ink); }
-
+ 
+    .card-badge {
+      display: inline-block;
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.15em 0.5em;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      margin-left: auto;
+    }
+ 
     /* ── EMPTY ── */
     #empty {
       display: none;
@@ -276,7 +287,7 @@
       color: var(--muted);
       font-style: italic;
     }
-
+ 
     /* ── FOOTER ── */
     footer {
       padding: 1.8rem 6vw;
@@ -289,12 +300,12 @@
       flex-wrap: wrap;
       gap: 0.5rem;
     }
-
+ 
     footer a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
     footer a:hover { color: var(--accent); }
-
+ 
     .dot { display: inline-block; margin: 0 0.5em; opacity: 0.4; }
-
+ 
     /* ── RESPONSIVE ── */
     @media (max-width: 600px) {
       header  { padding: 3rem 5vw 2.5rem; }
@@ -307,7 +318,7 @@
   </style>
 </head>
 <body>
-
+ 
   <header>
     <span class="header-rule"></span>
     <p class="header-eyebrow">kousen.github.io</p>
@@ -319,12 +330,12 @@
     </p>
     <span class="header-deco" aria-hidden="true">gh</span>
   </header>
-
+ 
   <div class="toolbar">
     <span id="count-label">Loading…</span>
     <input id="searchInput" type="search" placeholder="Filter projects…" autocomplete="off" />
   </div>
-
+ 
   <main>
     <div id="loading">
       <div class="spinner"></div>
@@ -334,7 +345,7 @@
     <div id="grid"></div>
     <div id="empty">No projects match your filter.</div>
   </main>
-
+ 
   <footer>
     <span>
       <a href="https://github.com/kousen" target="_blank" rel="noopener">github.com/kousen</a>
@@ -345,12 +356,12 @@
     </span>
     <span id="footer-ts"></span>
   </footer>
-
+ 
   <script>
     (() => {
       const USERNAME  = 'kousen';
       const API       = `https://api.github.com/users/${USERNAME}/repos`;
-
+ 
       const grid        = document.getElementById('grid');
       const loadingEl   = document.getElementById('loading');
       const errorEl     = document.getElementById('error');
@@ -358,61 +369,61 @@
       const countLabel  = document.getElementById('count-label');
       const searchInput = document.getElementById('searchInput');
       const footerTs    = document.getElementById('footer-ts');
-
+ 
       let allPages = [];
-
+ 
       /* ── Escape HTML ── */
       function esc(s) {
         return String(s)
           .replace(/&/g,'&amp;').replace(/</g,'&lt;')
           .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
       }
-
+ 
       /* ── Derive the Pages URL ── */
       function pagesUrl(repo) {
         return repo.name === `${USERNAME}.github.io`
           ? `https://${USERNAME}.github.io/`
           : `https://${USERNAME}.github.io/${repo.name}/`;
       }
-
+ 
       /* ── Fetch all repos (paginated) then filter has_pages ── */
       async function fetchPagesRepos() {
         const results = [];
         let page = 1;
-
+ 
         while (true) {
           const res = await fetch(
             `${API}?per_page=100&page=${page}&sort=updated`,
             { headers: { Accept: 'application/vnd.github+json' } }
           );
-
+ 
           if (!res.ok) {
             const msg = res.status === 403
               ? 'GitHub API rate limit reached — try again in a few minutes.'
               : `GitHub API error ${res.status}: ${res.statusText}`;
             throw new Error(msg);
           }
-
+ 
           const repos = await res.json();
           if (!repos.length) break;
-
+ 
           repos.forEach(r => { if (r.has_pages) results.push(r); });
           if (repos.length < 100) break;
           page++;
         }
-
+ 
         return results.sort((a, b) => a.name.localeCompare(b.name));
       }
-
+ 
       /* ── Build a card DOM node ── */
       function makeCard(repo, idx) {
         const card = document.createElement('div');
         card.className = 'card';
         card.style.animationDelay = `${idx * 55}ms`;
-
+ 
         const hasDesc = repo.description && repo.description.trim();
         const lang    = repo.language || '';
-
+ 
         card.innerHTML = `
           <span class="card-index">${String(idx + 1).padStart(2, '0')}</span>
           <a class="card-name"
@@ -426,24 +437,26 @@
             <a class="card-pages-link"
                href="${esc(pagesUrl(repo))}"
                target="_blank" rel="noopener">View site →</a>
-            <a class="card-source-link"
-               href="${esc(repo.html_url)}"
-               target="_blank" rel="noopener">Source ↗</a>
+            ${repo._private
+              ? `<span class="card-badge">private</span>`
+              : `<a class="card-source-link"
+                    href="${esc(repo.html_url)}"
+                    target="_blank" rel="noopener">Source ↗</a>`}
           </div>`;
         return card;
       }
-
+ 
       /* ── Render a list of repos ── */
       function render(repos) {
         grid.innerHTML = '';
         emptyEl.style.display = repos.length ? 'none' : 'block';
         if (!repos.length) return;
-
+ 
         const frag = document.createDocumentFragment();
         repos.forEach((r, i) => frag.appendChild(makeCard(r, i)));
         grid.appendChild(frag);
       }
-
+ 
       /* ── Live search ── */
       searchInput.addEventListener('input', () => {
         const q = searchInput.value.trim().toLowerCase();
@@ -456,11 +469,24 @@
           `${filtered.length} of ${allPages.length} page${allPages.length !== 1 ? 's' : ''}`;
         render(filtered);
       });
-
+ 
+      /* ── Private Pages (not visible via unauthenticated API) ── */
+      const PRIVATE_PAGES = [
+        {
+          name: 'wwbs',
+          description: null,
+          html_url: 'https://github.com/kousen/wwbs',
+          language: null,
+          _private: true
+        }
+      ];
+ 
       /* ── Boot ── */
       fetchPagesRepos()
         .then(repos => {
-          allPages = repos;
+          // Merge private entries, keeping alphabetical order
+          allPages = [...PRIVATE_PAGES, ...repos]
+            .sort((a, b) => a.name.localeCompare(b.name));
           loadingEl.style.display = 'none';
           const n = allPages.length;
           countLabel.textContent = `${n} pages site${n !== 1 ? 's' : ''}`;
