@@ -717,11 +717,14 @@
         const tags = [...new Set([...(repo.tags || []), ...(featured ? ['featured'] : [])])]
           .filter(Boolean)
           .slice(0, 4);
+        const updatedHtml = updated
+          ? `<span class="card-updated">${esc(fmtDate(updated))}</span>`
+          : '';
 
         card.innerHTML = `
           <div class="card-meta">
             <span class="card-index">${featured ? 'featured' : String(idx + 1).padStart(2, '0')}</span>
-            <span class="card-updated">${esc(fmtDate(updated))}</span>
+            ${updatedHtml}
           </div>
           <a class="card-name" href="${esc(pagesUrl(repo))}" target="_blank" rel="noopener">${esc(repo.name)}</a>
           <p class="card-desc${hasDesc ? '' : ' no-desc'}">
