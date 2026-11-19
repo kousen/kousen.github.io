@@ -593,6 +593,15 @@
           language: null,
           _private: true,
           tags: ['private']
+        },
+        {
+          name: 'virtual-victorian-webxr',
+          description: 'Walkable 1890s Bromley WebXR proof of concept for Trinity College Virtual Victorian',
+          html_url: 'https://github.com/kousen/virtual-victorian-webxr',
+          homepage_override: 'https://kousen.github.io/virtual-victorian-webxr/',
+          language: 'JavaScript',
+          _private: true,
+          tags: ['private']
         }
       ];
 
@@ -642,7 +651,10 @@
         const map = new Map();
         repos.forEach(repo => {
           const existing = map.get(repo.name);
-          map.set(repo.name, normalizeRepo({ ...(existing || {}), ...repo }));
+          // A manual private entry whose repo has since gone public is replaced
+          // outright by the API record, so the "private" badge and tag drop off.
+          const wentPublic = existing && existing._private && !repo._private;
+          map.set(repo.name, normalizeRepo(wentPublic ? repo : { ...(existing || {}), ...repo }));
         });
         return [...map.values()];
       }
